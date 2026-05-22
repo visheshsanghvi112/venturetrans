@@ -1,0 +1,6 @@
+{
+  "name": "Trans-Venture",
+  "description": "Specialized M&A and growth advisory firm for IT services and tech companies, unlocking 10x growth through strategic partnerships and global expansion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
