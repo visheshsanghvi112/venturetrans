@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+
+  --background: #f8fafc;
+  --foreground: #101827;
+  --card: #ffffff;
+  --card-foreground: #101827;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #0e1726;
+  --primary-foreground: #ffffff;
+  --secondary: #edf3f8;
+  --secondary-foreground: #172033;
+  --muted: #e8eef5;
+  --muted-foreground: #475569;
+  --accent: #2454c6;
+  --accent-foreground: #ffffff;
+  --accent-secondary: #0b756d;
+  --accent-tertiary: #a66f21;
+  --success: #0d9488;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(16, 24, 39, 0.12);
+  --input: rgba(16, 24, 39, 0.14);
+  --ring: rgba(36, 84, 198, 0.38);
+
+  --surface-1: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e7edf4;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 18px 50px -32px rgba(16, 24, 39, 0.32);
+  --shadow-lift: 0 30px 76px -38px rgba(16, 24, 39, 0.42);
+  --grid-color: rgba(16, 24, 39, 0.045);
+  --glow-blue: rgba(36, 84, 198, 0.1);
+  --glow-teal: rgba(11, 117, 109, 0.08);
+  --radius: 0.5rem;
+
+  --bg-app: var(--background);
+  --text-app: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --brand-primary: var(--background);
+  --brand-secondary: var(--secondary);
+  --accent-color: var(--accent);
+  --border-color: var(--border);
+  --card-bg: var(--surface-glass);
+  --footer-glow: #3ca2fa;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #080c14;
+  --foreground: #f8fafc;
+  --card: #0d1320;
+  --card-foreground: #f8fafc;
+  --popover: #0d1320;
+  --popover-foreground: #f8fafc;
+
+  --primary: #f8fafc;
+  --primary-foreground: #0f172a;
+  --secondary: #111827;
+  --secondary-foreground: #e5e7eb;
+  --muted: #172033;
+  --muted-foreground: #9aa7b8;
+  --accent: #60a5fa;
+  --accent-foreground: #06101f;
+  --accent-secondary: #2dd4bf;
+  --accent-tertiary: #d6a85c;
+  --success: #2dd4bf;
+  --destructive: #f87171;
+  --destructive-foreground: #160b0b;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(96, 165, 250, 0.45);
+
+  --surface-1: #0d1320;
+  --surface-2: #101827;
+  --surface-3: #172033;
+  --surface-glass: rgba(13, 19, 32, 0.78);
+  --shadow-soft: 0 18px 54px -28px rgba(0, 0, 0, 0.78);
+  --shadow-lift: 0 30px 80px -36px rgba(0, 0, 0, 0.86);
+  --grid-color: rgba(255, 255, 255, 0.035);
+  --glow-blue: rgba(96, 165, 250, 0.14);
+  --glow-teal: rgba(45, 212, 191, 0.12);
+
+  --bg-app: var(--background);
+  --text-app: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --brand-primary: var(--background);
+  --brand-secondary: var(--secondary);
+  --accent-color: var(--accent);
+  --border-color: var(--border);
+  --card-bg: var(--surface-glass);
+  --footer-glow: #60a5fa;
+}
+
+@theme {
+  /* ─── Font System (2026 Best Practice) ──────────────────────────────
+   * Body/UI:       Inter          → All body text, paragraphs, UI elements
+   * Display:       Space Grotesk  → Section headings, card titles, CTAs
+   * Editorial:     Fraunces       → Hero headlines, large display text
+   * Monospace:     Geist Mono     → Labels, badges, code, technical text
+   * ────────────────────────────────────────────────────────────────── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-editorial: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-label: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-card-bg: var(--card-bg);
+  --color-border-light: var(--border-color);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground antialiased transition-colors duration-300;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 8% 0%, var(--glow-teal), transparent 32rem),
+      radial-gradient(circle at 100% 12%, var(--glow-blue), transparent 34rem);
+    background-attachment: fixed;
+  }
+
+  h1 {
+    @apply font-editorial font-light tracking-tight text-foreground;
+  }
+
+  h2 {
+    @apply font-display font-semibold tracking-tight text-foreground;
+  }
+
+  h3, h4 {
+    @apply font-sans font-semibold text-foreground;
+  }
+
+  h5, h6 {
+    @apply font-sans font-medium text-foreground;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--foreground) 16%, transparent);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--accent) 52%, transparent);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .cyber-grid,
+  .executive-grid {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  }
+
+  .dotted-canvas {
+    background-size: 24px 24px;
+    background-image: radial-gradient(var(--grid-color) 1.4px, transparent 1.4px);
+  }
+
+  .text-gradient-neon,
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, var(--accent), var(--accent-secondary));
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, #9f7a38, #d6a85c);
+  }
+
+  .text-gradient-slate {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--foreground), var(--muted-foreground));
+  }
+
+  .glass-panel,
+  .executive-card,
+  .executive-glass {
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(22px);
+    border-radius: 1rem;
+  }
+
+  .cyber-glow-hover,
+  .premium-hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .cyber-glow-hover:hover,
+  .premium-hover-lift:hover {
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+
+  .badge-executive {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-300;
+    border-color: var(--border);
+    background: var(--surface-glass);
+    color: var(--muted-foreground);
+  }
+
+  .badge-executive:hover {
+    color: var(--foreground);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold tracking-wide text-primary-foreground transition hover:opacity-90;
+  }
+
+  .surface-muted {
+    @apply bg-secondary/50 border border-border;
+  }
+
+  .surface-panel {
+    @apply bg-card/80 border border-border shadow-[var(--shadow-soft)] backdrop-blur-xl;
+  }
+
+  .grid-overlay {
+    background-size: 4rem 4rem;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px);
+  }
+
+  .chart-bar {
+    @apply bg-muted;
+  }
+
+  .chart-bar-active {
+    @apply bg-gradient-to-t from-accent to-accent-secondary;
+  }
+
+  .type-hero {
+    @apply font-editorial text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl;
+  }
+
+  .type-section {
+    @apply font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl;
+  }
+
+  .type-eyebrow {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* ─── Typography Usage Guide ────────────────────────────────────────
+   * .type-hero      → Hero headlines (Fraunces, large, light)
+   * .type-section   → Section headings (Space Grotesk, bold)
+   * .type-eyebrow   → Small labels/badges (Geist Mono, uppercase)
+   * .font-sans      → Body text, paragraphs (Inter)
+   * .font-display   → Card titles, CTAs (Space Grotesk)
+   * .font-mono      → Technical labels, code (Geist Mono)
+   * ────────────────────────────────────────────────────────────────── */
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+
+  .animate-marquee-slow {
+    display: flex;
+    width: max-content;
+    animation: marquee 56s linear infinite;
+  }
+
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scroll-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .animate-scroll-left {
+    animation: scroll-left 30s linear infinite;
+  }
+
+  .animate-scroll-right {
+    animation: scroll-right 30s linear infinite;
+  }
+
+  @keyframes pulse-aura {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.18; transform: scale(1.08); }
+  }
+
+  .animate-pulse-aura {
+    animation: pulse-aura 12s ease-in-out infinite;
+  }
+
+  @keyframes shimmer-flow {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .btn-shimmer {
+    background: linear-gradient(90deg, var(--accent) 0%, rgba(255, 255, 255, 0.28) 50%, var(--accent) 100%);
+    background-size: 200% auto;
+    animation: shimmer-flow 7s linear infinite;
+  }
+
+  @keyframes skeleton-blink {
+    0%, 100% { opacity: 0.58; }
+    50% { opacity: 1; }
+  }
+
+  .telemetry-pulse {
+    animation: skeleton-blink 2s ease-in-out infinite;
+  }
+}
