@@ -35,24 +35,79 @@ const pillars = [
 ];
 
 const quickLinks = [
-  { label: "Buyer M&A", href: SOLUTION_ROUTES.maBuyer },
+  { label: "Buyer M&A",   href: SOLUTION_ROUTES.maBuyer },
   { label: "Seller Exit", href: SOLUTION_ROUTES.maSeller },
-  { label: "GCC Setup", href: SOLUTION_ROUTES.gcc },
+  { label: "GCC Setup",   href: SOLUTION_ROUTES.gcc },
   { label: "Fundraising", href: SOLUTION_ROUTES.fundraising },
-  { label: "Technology", href: SOLUTION_ROUTES.technology },
-  { label: "Ecosystem", href: SOLUTION_ROUTES.ecosystem },
+  { label: "Technology",  href: SOLUTION_ROUTES.technology },
+  { label: "Ecosystem",   href: SOLUTION_ROUTES.ecosystem },
 ];
 
 const stats = [
   { label: "EBITDA multiples", val: "10x–14x", desc: "Promoter exit valuations" },
-  { label: "Capital pipeline", val: "$500M+", desc: "Institutional network" },
-  { label: "GCC seats scaled", val: "5,000+", desc: "Offshore deployment" },
-  { label: "Mandates delivered", val: "50+", desc: "Tech & IT services" },
+  { label: "Capital pipeline",  val: "$500M+",  desc: "Institutional network" },
+  { label: "GCC seats scaled",  val: "5,000+",  desc: "Offshore deployment" },
+  { label: "Mandates delivered",val: "50+",     desc: "Tech & IT services" },
 ];
+
+// Scrolling service cards — real Unsplash images + your services
+const serviceCards = [
+  {
+    category: "M&A ADVISORY",
+    title: "Sell-side exits at premium multiples",
+    image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.maSeller,
+  },
+  {
+    category: "GCC SETUP",
+    title: "Offshore delivery hubs in India",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.gcc,
+  },
+  {
+    category: "FUNDRAISING",
+    title: "Capital access & IPO readiness",
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.fundraising,
+  },
+  {
+    category: "GROWTH ADVISORY",
+    title: "10x scale for tech service firms",
+    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.growth,
+  },
+  {
+    category: "BUYER M&A",
+    title: "Strategic acquisition mandates",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.maBuyer,
+  },
+  {
+    category: "ECOSYSTEM",
+    title: "Hyperscaler alliance architecture",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.ecosystem,
+  },
+  {
+    category: "TECHNOLOGY",
+    title: "Modern stack enablement",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.technology,
+  },
+  {
+    category: "STAFF AUGMENTATION",
+    title: "Vetted senior tech talent",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=520&fit=crop&q=80",
+    href: SOLUTION_ROUTES.staffAug,
+  },
+];
+
+// Duplicate for seamless infinite loop
+const loopCards = [...serviceCards, ...serviceCards];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-background pt-[5.5rem] pb-16 text-foreground lg:pt-32 lg:pb-24">
+    <section className="relative overflow-hidden bg-background pt-[5.5rem] pb-0 text-foreground lg:pt-32">
       {/* Ambient glow */}
       <div className="pointer-events-none absolute -left-32 top-20 h-[28rem] w-[28rem] rounded-full bg-accent-secondary/10 blur-[100px]" />
       <div className="pointer-events-none absolute -right-24 top-0 h-[24rem] w-[24rem] rounded-full bg-accent/12 blur-[120px]" />
@@ -132,13 +187,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative overflow-hidden rounded-2xl border border-border bg-card/90 p-8 shadow-[var(--shadow-lift)] backdrop-blur-xl lg:p-10">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-60"
-                style={{
-                  background:
-                    "radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent)",
-                }}
-              />
+              <div className="pointer-events-none absolute inset-0 opacity-60 bg-[radial-gradient(80%_60%_at_100%_0%,rgba(36,84,198,0.18),transparent)]" />
 
               <div className="relative space-y-6">
                 <div>
@@ -149,13 +198,12 @@ export default function Hero() {
                     Active advisory pillars
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Structured paths from capability build to liquidity and
-                    capital events.
+                    Structured paths from capability build to liquidity and capital events.
                   </p>
                 </div>
 
                 <div className="space-y-4">
-                  {pillars.map((item, idx) => (
+                  {pillars.map((item) => (
                     <Link
                       key={item.title}
                       href={item.href}
@@ -192,28 +240,87 @@ export default function Hero() {
           </motion.div>
         </div>
 
+        {/* Stats row */}
         <motion.div
-          className="mt-16 grid grid-cols-2 gap-4 lg:mt-20 lg:grid-cols-4 lg:gap-6"
+          className="mt-16 lg:mt-20 border-t border-border pt-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35 }}
         >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="group rounded-2xl border border-border bg-card/50 p-5 transition hover:border-accent/25 hover:bg-secondary/40 lg:p-6"
-            >
-              <p className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-                {stat.val}
-              </p>
-              <p className="mt-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
-                {stat.label}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground/90">{stat.desc}</p>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-border">
+            {stats.map((stat, i) => (
+              <div key={stat.label} className={`px-6 lg:px-10 ${i === 0 ? 'pl-0' : ''} ${i === stats.length - 1 ? 'pr-0' : ''}`}>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground/60 mb-2">
+                  {stat.label}
+                </p>
+                <p className="font-display text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+                  {stat.val}
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {stat.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
+
+      {/* ── Scrolling service cards carousel ─────────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mt-16 w-full overflow-hidden pb-16"
+      >
+        {/* Edge fade masks */}
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-24 bg-gradient-to-r from-background to-transparent md:w-48" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-24 bg-gradient-to-l from-background to-transparent md:w-48" />
+
+        {/* Scrolling track */}
+        <motion.div
+          className="flex gap-5"
+          animate={{ x: [0, -(serviceCards.length * 300)] }}
+          transition={{
+            x: {
+              repeat: Infinity,
+              repeatType: "loop",
+              duration: serviceCards.length * 4,
+              ease: "linear",
+            },
+          }}
+          style={{ width: "max-content", paddingLeft: "20px" }}
+        >
+          {loopCards.map((card, i) => (
+            <Link
+              key={i}
+              href={card.href}
+              className="group relative flex-shrink-0 overflow-hidden rounded-2xl"
+              style={{ width: 280, height: 380 }}
+            >
+              {/* Image */}
+              <img
+                src={card.image}
+                alt={card.title}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              {/* Text */}
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <span className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-white/70">
+                  {card.category}
+                </span>
+                <h3 className="font-display text-[17px] font-semibold leading-snug text-white">
+                  {card.title}
+                </h3>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/60 transition-all duration-200 group-hover:text-white group-hover:gap-2.5">
+                  Learn more <ArrowRight size={11} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

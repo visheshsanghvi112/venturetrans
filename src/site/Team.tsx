@@ -3,7 +3,7 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { ArrowRight, Users2 } from 'lucide-react';
-import SplitText from '../components/SplitText';
+import { PageHeader } from '../components/PageHeader';
 
 const team = [
   {
@@ -44,73 +44,79 @@ const team = [
   }
 ];
 
-const stats = [
-  { label: "Combined Experience", value: "200+", unit: "Years" },
-  { label: "Successful Exits", value: "50+", unit: "Deals" },
-  { label: "Capital Raised", value: "$500M+", unit: "Portfolio" },
-  { label: "GCC Seats Scaled", value: "5,000+", unit: "Professionals" }
-];
-
 export default function TeamPage() {
   return (
-    <div className="pt-24 min-h-screen bg-brand-primary text-foreground">
-      {/* Hero Section */}
-      <section className="py-24 md:py-32 border-b border-border-light bg-gradient-to-br from-brand-secondary via-brand-primary to-brand-secondary relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(179,145,100,0.08),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(179,145,100,0.05),transparent_50%)]" />
-        
-        <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-muted-foreground mb-6">
-              <Users2 className="h-4 w-4 text-accent" />
-              Leadership & Advisory
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-tight mb-6">
-              <SplitText text="Meet the architects of growth" />
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
-              A collective of seasoned operators, investors, and advisors with deep expertise across M&A, capital markets, technology, and global expansion.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="min-h-screen bg-background text-foreground">
+      <PageHeader
+        category="Leadership & Advisory"
+        title="Meet the architects of growth"
+        description="A collective of seasoned operators, investors, and advisors with deep expertise across M&A, capital markets, technology, and global expansion."
+      />
 
       {/* Team Grid */}
       <section className="py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">Our Team</p>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Experienced advisors driving results</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Each partner brings decades of hands-on experience in their domain, ensuring you get strategic guidance backed by real execution.
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3 overflow-visible">
             {team.map((member, idx) => {
               return (
-                <motion.article 
-                  key={member.name} 
-                  initial={{ opacity: 0, y: 20 }} 
-                  whileInView={{ opacity: 1, y: 0 }} 
+                <motion.article
+                  key={member.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="glass-panel overflow-hidden p-0 flex flex-col justify-between hover:border-accent/40 transition-all duration-500 group"
+                  whileHover={{
+                    scale: 1.04,
+                    y: -8,
+                    zIndex: 10,
+                    boxShadow: '0 32px 80px -8px rgba(0,0,0,0.28)',
+                  }}
+                  style={{ position: 'relative', zIndex: 1 }}
+                  className="glass-panel overflow-hidden p-0 flex flex-col group cursor-default will-change-transform"
                 >
-                  <div>
-                    <div className="relative h-96 w-full overflow-hidden bg-secondary/30">
-                      <img 
-                        src={member.image} 
-                        alt={member.name} 
-                        className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-700" 
-                        onError={(e) => { (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/initials/svg?seed=${member.name}&backgroundColor=091024&textColor=00e0d3`; }}
-                      />
-                    </div>
-                    <div className="p-6">
-                      <h2 className="text-2xl font-bold text-foreground mb-1 group-hover:text-accent transition-colors">{member.name}</h2>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-4">{member.role}</p>
-                      <p className="text-muted-foreground leading-relaxed text-sm font-normal">{member.bio}</p>
-                    </div>
+                  {/* Image */}
+                  <div className="relative h-80 w-full overflow-hidden bg-secondary/30 shrink-0">
+                    <motion.img
+                      src={member.image}
+                      alt={member.name}
+                      className="h-full w-full object-cover object-top"
+                      whileHover={{ scale: 1.06 }}
+                      transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/initials/svg?seed=${member.name}&backgroundColor=091024&textColor=00e0d3`;
+                      }}
+                    />
+                    {/* Gradient overlay */}
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent pointer-events-none"
+                      initial={{ opacity: 0 }}
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                    {/* Role pill */}
+                    <motion.div
+                      className="absolute bottom-3 left-4 right-4"
+                      initial={{ opacity: 0, y: 10 }}
+                      whileHover={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: 0.05 }}
+                    >
+                      <span className="inline-block bg-background/90 backdrop-blur-sm border border-border/60 text-[10px] font-mono font-bold uppercase tracking-wider text-accent px-3 py-1.5 rounded-full">
+                        {member.role}
+                      </span>
+                    </motion.div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-6 flex flex-col gap-2 flex-1">
+                    <h2 className="text-xl font-bold text-foreground group-hover:text-accent transition-colors duration-300">
+                      {member.name}
+                    </h2>
+                    <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-accent/80 mb-1">
+                      {member.role}
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed text-sm">
+                      {member.bio}
+                    </p>
                   </div>
                 </motion.article>
               );
@@ -120,12 +126,11 @@ export default function TeamPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 border-t border-border bg-brand-secondary/40">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-20 border-t border-border bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="glass-panel p-10 md:p-14 text-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent/5" />
             <div className="relative z-10">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4">Ready to work together?</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-accent mb-4">Ready to work together?</p>
               <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Let's build something exceptional</h2>
               <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
                 Whether you're looking to scale, exit, or raise capital — our team brings the expertise and network to make it happen.
@@ -134,7 +139,7 @@ export default function TeamPage() {
                 <Link href="/contact-us" className="btn-brand text-sm">
                   Start a conversation <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href="/what-we-do" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-secondary/60 hover:bg-secondary text-foreground font-semibold text-sm transition-all">
+                <Link href="/what-we-do" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-secondary hover:bg-secondary/80 text-foreground font-semibold text-sm transition-all">
                   Explore our services
                 </Link>
               </div>

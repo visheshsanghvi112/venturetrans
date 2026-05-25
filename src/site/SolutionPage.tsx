@@ -66,11 +66,11 @@ export default function SolutionPage() {
   return (
     <>
 
-      <section className="py-20 md:py-28 border-b border-border bg-secondary/40">
+      <section className="pt-32 pb-20 md:pt-44 md:pb-28 border-b border-border bg-secondary/40">
         <div className="max-w-[1500px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-6">Solutions</p>
-            <h1 className="text-5xl md:text-7xl font-extrabold uppercase tracking-tighter leading-[0.9] max-w-4xl">{service.title}</h1>
+            <h1 className="type-hero text-left max-w-4xl">{service.title}</h1>
             <p className="mt-6 text-lg md:text-2xl text-muted-foreground max-w-3xl leading-relaxed">{service.tagline}</p>
           </div>
           <div className="lg:col-span-4">

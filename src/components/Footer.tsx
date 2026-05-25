@@ -65,20 +65,18 @@ export default function Footer() {
       </div>
 
       <div className="relative z-40 mx-auto max-w-7xl p-10 sm:p-12 md:p-14">
-        <div className="grid grid-cols-1 gap-12 pb-4 md:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-14">
+        <div className="grid grid-cols-1 gap-12 pb-4 md:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-14 items-start">
           <div className="flex flex-col space-y-4">
             <Link href={MAIN_ROUTES.home} className="inline-flex items-center">
-              {/* Light mode logo */}
               <img
                 src="/logo.png"
                 alt="Trans-Venture"
-                className="h-14 w-auto object-contain sm:h-16 md:h-[4.25rem] block dark:hidden"
+                className="h-16 w-auto object-contain block dark:hidden"
               />
-              {/* Dark mode logo */}
               <img
                 src="/logo-dark.png"
                 alt="Trans-Venture"
-                className="h-14 w-auto object-contain sm:h-16 md:h-[4.25rem] hidden dark:block"
+                className="h-16 w-auto object-contain hidden dark:block"
               />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -173,7 +171,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="pointer-events-auto relative z-50 -mt-16 hidden w-full overflow-visible px-4 pb-6 pt-4 lg:block lg:h-[22rem] lg:px-8">
+      <div className="pointer-events-auto relative z-50 -mt-16 hidden dark:block w-full overflow-visible px-4 pb-6 pt-4 lg:h-[22rem] lg:px-8">
         <TextHoverEffect text="Transventure" className="mx-auto max-w-[min(100%,1400px)]" />
       </div>
     </footer>

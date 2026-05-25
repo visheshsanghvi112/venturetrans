@@ -41,3 +41,16 @@ next-env.d.ts
 *.swp
 *.swo
 *~
+
+# Vite legacy (project now uses Next.js only)
+vite.config.ts
+server.ts
+index.html
+src/App.tsx
+src/App.css
+src/main.tsx
+src/index.css
+src/compat/
+
+# Scraped/generated data (not source code)
+src/scraped_data.json

@@ -52,6 +52,30 @@ const serviceData: Record<string, {
     highlights: ['Narrative', 'Investor readiness', 'Process management'],
     cta: 'Prepare for capital',
   },
+  'technology': {
+    title: 'Technology Enablement',
+    tagline: 'Modern stack for competitive delivery',
+    description: 'Build a technical foundation that supports scale, quality, and speed across the delivery organization.',
+    icon: Layers,
+    highlights: ['Architecture design', 'Platform selection', 'DevOps setup'],
+    cta: 'Modernize the stack',
+  },
+  'ecosystem': {
+    title: 'Ecosystem & Alliances',
+    tagline: 'Strategic partnerships that unlock growth',
+    description: 'Connect with hyperscalers, technology partners, and alliance networks to expand market reach.',
+    icon: Globe2,
+    highlights: ['Partner strategy', 'Alliance management', 'Co-sell programs'],
+    cta: 'Build partnerships',
+  },
+  'staff-augmentation': {
+    title: 'Staff Augmentation',
+    tagline: 'Vetted talent when you need it',
+    description: 'Access pre-screened engineers and specialists to scale delivery capacity without long-term overhead.',
+    icon: Briefcase,
+    highlights: ['Rapid deployment', 'Quality vetting', 'Flexible engagement'],
+    cta: 'Scale the team',
+  },
 };
 
 type PageProps = { params: Promise<{ slug: string }> };

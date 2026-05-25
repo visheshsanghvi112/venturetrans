@@ -2,172 +2,224 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { ShieldCheck, Eye, Target, MapPin, Phone, Mail, Sparkles, Building, Landmark } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { MAIN_ROUTES } from '@/src/lib/nav-config';
+
+// ─── Manifesto numbers ────────────────────────────────────────────────────────
+const proof = [
+  { val: '50+',     label: 'Mandates delivered',    sub: 'across IT & tech services' },
+  { val: '$500M+',  label: 'Capital pipeline',       sub: 'institutional network' },
+  { val: '5,000+',  label: 'GCC seats scaled',       sub: 'offshore deployment' },
+  { val: '10–14×',  label: 'EBITDA exit multiples',  sub: 'promoter valuations' },
+];
+
+// ─── Capabilities ─────────────────────────────────────────────────────────────
+const capabilities = [
+  'Sell-side M&A exits',
+  'Buy-side acquisition mandates',
+  'Global Capability Center setup',
+  'Fundraising & IPO readiness',
+  'Growth advisory & GTM',
+  'Hyperscaler alliance architecture',
+  'Staff augmentation',
+  'Technology stack enablement',
+];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 md:py-28 bg-background overflow-hidden transition-colors duration-300">
-      <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16">
-        
-        {/* Section Header */}
-        <div className="mb-12 md:mb-16">
-          <p className="type-eyebrow mb-3 tracking-[0.3em]">Company Profile</p>
-          <h2 className="type-section">
-            Specialized Growth & M&A Advisory <br />
-            for Enterprise IT Leaders.
-          </h2>
-        </div>
+    <>
+      {/* ── Manifesto strip ─────────────────────────────────────────────────── */}
+      <section className="bg-primary text-primary-foreground py-20 md:py-28 overflow-hidden relative">
+        {/* Subtle grid */}
+        <div className="absolute inset-0 opacity-[0.04]"
+          style={{ backgroundImage: 'linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px)', backgroundSize: '48px 48px' }}
+        />
+        <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16 relative z-10">
+          {/* Statement */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="max-w-4xl mb-16 md:mb-20"
+          >
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-primary-foreground/40 mb-6">
+              Our conviction
+            </p>
+            <h2 className="font-editorial text-3xl md:text-5xl lg:text-6xl font-light leading-[1.1] tracking-tight text-primary-foreground">
+              The best founders don't just build companies.{' '}
+              <span className="italic text-primary-foreground/60">
+                They build leverage.
+              </span>
+            </h2>
+            <p className="mt-6 text-base md:text-lg text-primary-foreground/60 max-w-2xl leading-relaxed font-light">
+              Trans-Venture exists for the founder who is ready to stop operating and start capitalizing. We bring the M&A network, the GCC infrastructure, and the capital access — so you can focus on what you built.
+            </p>
+          </motion.div>
 
-        {/* Bento Grid */}
-        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-          
-          {/* Bento Card 1: Core Narrative (Left - Col Span 7) */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="p-8 md:p-10 rounded-2xl bg-secondary/30 border border-border backdrop-blur-xl flex flex-col justify-between h-full group"
-            >
-              <div className="space-y-6">
-                <div className="flex items-center gap-3">
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Our Positioning</span>
-                  <span className="h-px w-6 bg-border" />
-                </div>
-                <h3 className="text-2xl md:text-3xl font-serif font-light text-foreground leading-snug">
-                  We scale founders to become completely resilient in volatile tech markets.
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-light">
-                  Trans-Venture is a specialized growth and transaction advisory boutique for IT services and tech corporations. We partner closely with entrepreneurs, functioning as temporary co-founders to coordinate global capability centers, structure exit plans, and secure capital.
+          {/* Numbers */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="grid grid-cols-2 lg:grid-cols-4 border-t border-primary-foreground/10 pt-10"
+          >
+            {proof.map((p, i) => (
+              <div key={p.label} className={`py-6 ${i !== 0 ? 'lg:border-l border-primary-foreground/10 lg:pl-8' : ''} ${i < 2 ? 'pr-6 lg:pr-0' : 'pl-6 lg:pl-0'}`}>
+                <p className="font-display text-4xl md:text-5xl font-bold text-primary-foreground tracking-tight">
+                  {p.val}
                 </p>
-                <div className="text-sm md:text-base text-foreground leading-relaxed font-medium italic border-l-2 border-border pl-6 bg-secondary/20 py-4 pr-4 rounded-r-xl">
+                <p className="mt-2 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-primary-foreground/50">
+                  {p.label}
+                </p>
+                <p className="mt-0.5 text-xs text-primary-foreground/35">{p.sub}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── About / capabilities ─────────────────────────────────────────────── */}
+      <section id="about" className="py-20 md:py-28 bg-background overflow-hidden">
+        <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+
+            {/* Left — narrative */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-5 lg:sticky lg:top-28"
+            >
+              <p className="type-eyebrow mb-4 tracking-[0.3em]">Who we are</p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-6">
+                A boutique advisory firm built for the next generation of B2B tech leaders.
+              </h2>
+              <p className="text-base text-muted-foreground leading-relaxed mb-6">
+                We partner with founders at the inflection point — when the business is ready to scale, exit, or raise. Our team brings decades of hands-on experience across M&A, GCC buildouts, and institutional capital.
+              </p>
+              <blockquote className="border-l-2 border-accent pl-5 py-1 mb-8">
+                <p className="text-base text-foreground font-medium italic leading-relaxed">
                   "We act as your corporate co-pilot, engineering stable business models to support double-digit growth multiples."
-                </div>
+                </p>
+              </blockquote>
+
+              <div className="flex flex-col gap-3">
+                <Link
+                  href={MAIN_ROUTES.contact}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:gap-3 transition-all"
+                >
+                  Start a conversation <ArrowRight size={14} />
+                </Link>
+                <Link
+                  href={MAIN_ROUTES.about}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  About Trans-Venture <ArrowRight size={14} />
+                </Link>
               </div>
 
-              {/* Vision and Mission Nodes */}
-              <div className="grid sm:grid-cols-2 gap-6 mt-8 pt-8 border-t border-border">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 bg-secondary rounded text-muted-foreground"><Eye size={16} /></div>
-                    <h4 className="text-sm font-bold text-foreground">Our Vision</h4>
+              {/* Contact strip */}
+              <div className="mt-10 pt-8 border-t border-border space-y-3">
+                <a href="mailto:alliance@trans-venture.in" className="flex items-center gap-3 group">
+                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+                    <Mail size={13} className="text-accent" />
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-light">
-                    Transforming emerging markets into IT powerhouses by co-investing mentoring and resources in the growth of B2B founders.
-                  </p>
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 bg-secondary rounded text-muted-foreground"><Target size={16} /></div>
-                    <h4 className="text-sm font-bold text-foreground">Our Mission</h4>
+                  <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                    alliance@trans-venture.in
+                  </span>
+                </a>
+                <a href="tel:+917738081878" className="flex items-center gap-3 group">
+                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+                    <Phone size={13} className="text-accent" />
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-light">
-                    Enabling executive teams to access global capitalization avenues without worrying about environmental disruptions.
-                  </p>
-                </div>
+                  <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                    +91 77380 81878
+                  </span>
+                </a>
               </div>
             </motion.div>
-          </div>
 
-          {/* Bento Card 2: Value System (Right - Col Span 5) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+            {/* Right — capabilities + image */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="p-8 md:p-10 rounded-2xl bg-card/80 border border-border shadow-[var(--shadow-soft)] backdrop-blur-xl flex flex-col justify-between h-full group"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-7 space-y-8"
             >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Capability Spectrum</span>
-                  <Sparkles size={14} className="text-muted-foreground" />
+              {/* Full-bleed image */}
+              <div className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-secondary">
+                <img
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&h=506&fit=crop&q=85"
+                  alt="Trans-Venture advisory team"
+                  className="w-full h-full object-cover"
+                />
+                {/* Overlay with stat */}
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 flex items-end justify-between">
+                  <div>
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-white/60 mb-1">
+                      Deal corridors
+                    </p>
+                    <p className="text-white font-semibold text-sm">
+                      Mumbai · London · Singapore
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                    <span className="text-white/70 text-[11px] font-mono">Transaction active</span>
+                  </div>
                 </div>
-                <h3 className="text-xl md:text-2xl font-serif font-light text-foreground mb-4">Transformation Core</h3>
-                <p className="text-xs md:text-sm text-muted-foreground leading-relaxed font-light mb-6">
-                  We deploy structured frameworks across six execution vectors to optimize long-term promoter exits.
-                </p>
+              </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    { title: 'Strategic Advisory', desc: 'Exit planning support' },
-                    { title: 'Tech Enablement', desc: 'Alliance architectures' },
-                    { title: 'Global Expansion', desc: 'Offshore scaling hubs' },
-                    { title: 'Investor Access', desc: 'Growth syndicate access' },
-                    { title: 'IPO Readiness', desc: 'S-1 audit preparedness' },
-                    { title: 'M&A Strategy', desc: 'Accretive model design' }
-                  ].map((val) => (
-                    <div 
-                      key={val.title} 
-                      className="flex gap-2.5 bg-background p-3 rounded-xl border border-border hover:border-accent/30 transition-all duration-300 shadow-sm"
+              {/* Capabilities grid */}
+              <div>
+                <p className="type-eyebrow mb-4">What we do</p>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-0">
+                  {capabilities.map((cap, i) => (
+                    <motion.div
+                      key={cap}
+                      initial={{ opacity: 0, x: 10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.04 }}
+                      className="flex items-center gap-3 py-3 border-b border-border/50 last:border-0"
                     >
-                      <ShieldCheck className="h-4 w-4 text-accent-secondary shrink-0 mt-0.5" />
-                      <div>
-                        <span className="text-xs font-bold text-foreground block">{val.title}</span>
-                        <span className="text-[9px] text-muted-foreground font-bold block">{val.desc}</span>
-                      </div>
-                    </div>
+                      <span className="w-1 h-1 rounded-full bg-accent shrink-0" />
+                      <span className="text-sm text-foreground font-medium">{cap}</span>
+                    </motion.div>
                   ))}
                 </div>
               </div>
 
-              {/* Stat Nodes */}
-              <div className="mt-8 pt-6 border-t border-border grid grid-cols-2 gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-secondary rounded border border-border text-muted-foreground"><Building size={16} /></div>
-                  <div>
-                    <span className="text-[10px] text-muted-foreground font-bold uppercase block">Headquarters</span>
-                    <span className="text-xs font-bold text-foreground">Mumbai, IN</span>
+              {/* Office locations */}
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { city: 'Mumbai', role: 'Headquarters', img: 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=300&h=200&fit=crop&q=80' },
+                  { city: 'London', role: 'Deal Desk',    img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=300&h=200&fit=crop&q=80' },
+                  { city: 'Singapore', role: 'Asia Hub',  img: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=300&h=200&fit=crop&q=80' },
+                ].map(loc => (
+                  <div key={loc.city} className="relative rounded-xl overflow-hidden aspect-[3/2] group">
+                    <img
+                      src={loc.img}
+                      alt={loc.city}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
+                    <div className="absolute bottom-0 left-0 p-3">
+                      <p className="text-white font-bold text-[13px] leading-none">{loc.city}</p>
+                      <p className="text-white/60 text-[10px] font-mono mt-0.5">{loc.role}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-secondary rounded border border-border text-muted-foreground"><Landmark size={16} /></div>
-                  <div>
-                    <span className="text-[10px] text-muted-foreground font-bold uppercase block">Deal Corridor</span>
-                    <span className="text-xs font-bold text-foreground">London / Global</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </motion.div>
           </div>
-
-          {/* Bento Card 3: Reach Out Terminal (Full Width - Col Span 12) */}
-          <div className="lg:col-span-12">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="p-8 rounded-2xl bg-card/80 border border-border shadow-[var(--shadow-soft)] backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-8 group"
-            >
-              <div className="space-y-2 max-w-xl text-center md:text-left">
-                <span className="text-[10px] font-bold text-accent-tertiary uppercase tracking-widest block">Advisory Engagement</span>
-                <h4 className="text-xl font-bold font-serif text-foreground">Ready to initiate strategic evaluation?</h4>
-                <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                  Connect with our Transaction Execution Desk directly. All mandates are subject to compliance verification and confidentiality agreements.
-                </p>
-              </div>
-
-              {/* Action Contact Items */}
-              <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto shrink-0">
-                <div className="flex items-center gap-3 bg-background p-4 rounded-2xl border border-border shadow-sm min-w-[200px]">
-                  <div className="p-2.5 bg-accent/10 rounded-xl text-accent"><Mail size={16} /></div>
-                  <div>
-                    <span className="text-[9px] text-muted-foreground font-bold uppercase block">Secure Email</span>
-                    <span className="text-xs font-bold text-foreground">alliance@trans-venture.in</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 bg-background p-4 rounded-2xl border border-border shadow-sm min-w-[200px]">
-                  <div className="p-2.5 bg-accent-secondary/10 rounded-xl text-accent-secondary"><Phone size={16} /></div>
-                  <div>
-                    <span className="text-[9px] text-muted-foreground font-bold uppercase block">Deal Desk Call</span>
-                    <span className="text-xs font-bold text-foreground">+91 77380 81878</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

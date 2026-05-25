@@ -1,42 +1,38 @@
 import type { Metadata } from 'next';
 
-const siteUrl = 'https://trans-venture.in';
+const siteUrl = 'https://transventure.in';
 const siteName = 'Trans-Venture';
-const siteTitle = 'Trans-Venture – 10x Growth Marketplace for B2B Enterprises';
-const siteDescription = 'Trans-Venture is a specialized M&A and growth advisory firm for IT services and tech companies. We help founders unlock 10x growth through strategic partnerships, acquisitions, GCC setup, global expansion, investor access, and fundraising support.';
+const siteDescription = 'Trans-Venture partners with IT/Tech service founders to build GCCs, run sell-side and buy-side M&A, and open capital with hyperscaler alliances.';
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: siteTitle,
+    default: `${siteName} | M&A, Growth Advisory & GCC Setup for IT/Tech Services`,
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
   keywords: [
-    'M&A advisory',
-    'merger and acquisition',
+    'M&A advisory India',
+    'merger and acquisition services',
     'growth advisory',
-    'GCC setup',
+    'GCC setup India',
     'global capability center',
-    'fundraising',
+    'fundraising advisory',
     'IPO advisory',
-    'IT services',
-    'tech companies',
-    'B2B enterprise',
-    '10x growth',
-    'strategic partnerships',
-    'technology enablement',
-    'SAP',
-    'ServiceNow',
-    'Snowflake',
-    'Databricks',
-    'staff augmentation',
+    'IT services M&A',
+    'tech services consulting',
+    'B2B technology advisory',
+    'SAP implementation',
+    'ServiceNow consulting',
+    'Snowflake solutions',
+    'Databricks consulting',
+    'staff augmentation India',
     'BFSI technology',
-    'manufacturing solutions',
+    'manufacturing data solutions',
   ],
-  authors: [{ name: 'Trans-Venture' }],
-  creator: 'Trans-Venture',
-  publisher: 'Trans-Venture',
+  authors: [{ name: siteName }],
+  creator: siteName,
+  publisher: siteName,
   formatDetection: {
     email: false,
     address: false,
@@ -47,20 +43,20 @@ export const defaultMetadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName,
-    title: siteTitle,
+    title: `${siteName} | M&A, Growth Advisory & GCC Setup for IT/Tech Services`,
     description: siteDescription,
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Trans-Venture – 10x Growth Marketplace',
+        alt: `${siteName} - 10x Growth Marketplace for B2B Enterprises`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteTitle,
+    title: `${siteName} | M&A, Growth Advisory & GCC Setup`,
     description: siteDescription,
     images: ['/og-image.png'],
     creator: '@transventure',
@@ -81,6 +77,7 @@ export const defaultMetadata: Metadata = {
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
@@ -97,6 +94,11 @@ export const defaultMetadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  verification: {
+    google: 'your-google-verification-code', // Add your Google Search Console verification code
+    // yandex: 'your-yandex-verification-code',
+    // bing: 'your-bing-verification-code',
+  },
 };
 
 // Page-specific metadata generators
@@ -105,50 +107,55 @@ export function generatePageMetadata({
   description,
   path = '',
   keywords = [],
+  ogImage,
 }: {
   title: string;
   description: string;
   path?: string;
   keywords?: string[];
+  ogImage?: string;
 }): Metadata {
   const url = `${siteUrl}${path}`;
-  
+  const image = ogImage || '/og-image.png';
+
   return {
     title,
     description,
-    keywords: [...defaultMetadata.keywords as string[], ...keywords],
+    keywords: [...(defaultMetadata.keywords as string[]), ...keywords],
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
       title,
       description,
       url,
       siteName,
-      type: 'website',
       images: [
         {
-          url: '/og-image.png',
+          url: image,
           width: 1200,
           height: 630,
           alt: title,
         },
       ],
+      type: 'website',
+      locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/og-image.png'],
-    },
-    alternates: {
-      canonical: url,
+      images: [image],
+      creator: '@transventure',
     },
   };
 }
 
-// Structured data for organization
+// Structured data generators
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Trans-Venture',
+  name: siteName,
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   description: siteDescription,
@@ -161,24 +168,30 @@ export const organizationSchema = {
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+91-77380-81878',
-    contactType: 'Business',
+    contactType: 'Business Inquiries',
     email: 'alliance@trans-venture.in',
     availableLanguage: ['English'],
   },
   sameAs: [
-    'https://linkedin.com/company/trans-venture',
-    'https://twitter.com/transventure',
+    // Add your social media URLs here
+    // 'https://www.linkedin.com/company/transventure',
+    // 'https://twitter.com/transventure',
   ],
+  foundingDate: '2020',
+  areaServed: {
+    '@type': 'Country',
+    name: 'India',
+  },
 };
 
-// Structured data for services
-export const servicesSchema = {
+export const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   serviceType: 'Business Advisory',
   provider: {
     '@type': 'Organization',
-    name: 'Trans-Venture',
+    name: siteName,
+    url: siteUrl,
   },
   areaServed: {
     '@type': 'Country',
@@ -192,8 +205,8 @@ export const servicesSchema = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Merger & Acquisitions Advisory',
-          description: 'Strategic M&A advisory for IT services and tech companies',
+          name: 'M&A Advisory',
+          description: 'Merger and acquisition advisory services for IT/Tech companies',
         },
       },
       {
@@ -201,7 +214,7 @@ export const servicesSchema = {
         itemOffered: {
           '@type': 'Service',
           name: 'Growth Advisory',
-          description: '10x growth strategies for B2B enterprises',
+          description: 'Strategic growth consulting for B2B technology firms',
         },
       },
       {
@@ -209,17 +222,28 @@ export const servicesSchema = {
         itemOffered: {
           '@type': 'Service',
           name: 'GCC Setup',
-          description: 'Global Capability Center establishment and scaling',
+          description: 'Global Capability Center establishment and management',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Fundraising & IPO Advisory',
-          description: 'Capital raising and public offering guidance',
+          name: 'Fundraising Advisory',
+          description: 'Capital raising and IPO advisory services',
         },
       },
     ],
   },
 };
+
+export const breadcrumbSchema = (items: { name: string; url: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `${siteUrl}${item.url}`,
+  })),
+});

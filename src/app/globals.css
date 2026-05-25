@@ -6,100 +6,166 @@
 :root {
   color-scheme: light;
 
-  --background: #f8fafc;
-  --foreground: #101827;
-  --card: #ffffff;
-  --card-foreground: #101827;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  /* ── Core surfaces ─────────────────────────────────────────────────
+   * Pure white base. Cards sit on white. Sections alternate with a
+   * very subtle blue-tinted off-white so you feel depth without noise.
+   * ─────────────────────────────────────────────────────────────────*/
+  --background:        #ffffff;
+  --foreground:        #08111f;        /* near-black with blue undertone */
+  --card:              #ffffff;
+  --card-foreground:   #08111f;
+  --popover:           #ffffff;
+  --popover-foreground:#08111f;
 
-  --primary: #0e1726;
+  /* ── Brand / interactive ───────────────────────────────────────────
+   * Primary = the darkest navy — used for buttons, heavy text
+   * Accent  = Trans-Venture signature blue — vivid, not washed
+   * Secondary accent = deep teal — used sparingly for contrast
+   * Tertiary = warm gold — for premium highlights, EBITDA numbers
+   * ─────────────────────────────────────────────────────────────────*/
+  --primary:            #08111f;
   --primary-foreground: #ffffff;
-  --secondary: #edf3f8;
-  --secondary-foreground: #172033;
-  --muted: #e8eef5;
-  --muted-foreground: #475569;
-  --accent: #2454c6;
-  --accent-foreground: #ffffff;
-  --accent-secondary: #0b756d;
-  --accent-tertiary: #a66f21;
-  --success: #0d9488;
-  --destructive: #dc2626;
+  --accent:             #1847d1;       /* rich cobalt — pops on white */
+  --accent-foreground:  #ffffff;
+  --accent-secondary:   #0b7a71;       /* deep teal */
+  --accent-tertiary:    #a8720e;       /* warm gold */
+  --success:            #0b7a71;
+  --destructive:        #c92a2a;
   --destructive-foreground: #ffffff;
 
-  --border: rgba(16, 24, 39, 0.12);
-  --input: rgba(16, 24, 39, 0.14);
-  --ring: rgba(36, 84, 198, 0.38);
+  /* ── Neutral scale ─────────────────────────────────────────────────
+   * secondary = section alternating bg (very light blue-grey)
+   * muted     = slightly darker — used for hover states
+   * muted-foreground = body text on light bg — must pass AA contrast
+   * ─────────────────────────────────────────────────────────────────*/
+  --secondary:            #f2f5fc;     /* blue-tinted off-white */
+  --secondary-foreground: #08111f;
+  --muted:                #e4eaf6;     /* hover / subtle fill */
+  --muted-foreground:     #4a5a72;     /* AA contrast on white */
 
-  --surface-1: #ffffff;
-  --surface-2: #f1f5f9;
-  --surface-3: #e7edf4;
-  --surface-glass: rgba(255, 255, 255, 0.9);
-  --shadow-soft: 0 18px 50px -32px rgba(16, 24, 39, 0.32);
-  --shadow-lift: 0 30px 76px -38px rgba(16, 24, 39, 0.42);
-  --grid-color: rgba(16, 24, 39, 0.045);
-  --glow-blue: rgba(36, 84, 198, 0.1);
-  --glow-teal: rgba(11, 117, 109, 0.08);
+  /* ── Borders & inputs ──────────────────────────────────────────────
+   * Borders are visible but not loud. 0.13 opacity on near-black.
+   * ─────────────────────────────────────────────────────────────────*/
+  --border: rgba(8, 17, 31, 0.07);
+  --input:  rgba(8, 17, 31, 0.09);
+  --ring:   rgba(24, 71, 209, 0.45);
+
+  /* ── Elevation / surfaces ──────────────────────────────────────────
+   * Three surface levels create depth without heavy shadows.
+   * surface-1 = cards (white)
+   * surface-2 = section bg (off-white)
+   * surface-3 = hover / active states
+   * ─────────────────────────────────────────────────────────────────*/
+  --surface-1:     #ffffff;
+  --surface-2:     #f5f7fd;
+  --surface-3:     #eaeff8;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+
+  /* ── Shadows ───────────────────────────────────────────────────────
+   * Shadows have a blue undertone to match the brand palette.
+   * ─────────────────────────────────────────────────────────────────*/
+  --shadow-soft: 0 2px 12px -2px rgba(8, 17, 31, 0.06), 0 1px 3px rgba(8, 17, 31, 0.03);
+  --shadow-lift: 0 12px 40px -8px rgba(8, 17, 31, 0.12), 0 3px 8px rgba(8, 17, 31, 0.05);
+  --shadow-glow: 0 0 40px -8px rgba(24, 71, 209, 0.18);
+
+  /* ── Ambient glows ─────────────────────────────────────────────────
+   * Subtle — visible on scroll but never distracting.
+   * ─────────────────────────────────────────────────────────────────*/
+  --grid-color:  rgba(8, 17, 31, 0.05);
+  --glow-blue:   rgba(24, 71, 209, 0.10);
+  --glow-teal:   rgba(11, 122, 113, 0.08);
   --radius: 0.5rem;
 
-  --bg-app: var(--background);
-  --text-app: var(--foreground);
-  --text-muted: var(--muted-foreground);
+  /* ── Aliases ───────────────────────────────────────────────────────*/
+  --bg-app:        var(--background);
+  --text-app:      var(--foreground);
+  --text-muted:    var(--muted-foreground);
   --brand-primary: var(--background);
   --brand-secondary: var(--secondary);
-  --accent-color: var(--accent);
-  --border-color: var(--border);
-  --card-bg: var(--surface-glass);
-  --footer-glow: #3ca2fa;
+  --accent-color:  var(--accent);
+  --border-color:  var(--border);
+  --card-bg:       var(--surface-glass);
+  --footer-glow:   #1847d1;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #080c14;
-  --foreground: #f8fafc;
-  --card: #0d1320;
-  --card-foreground: #f8fafc;
-  --popover: #0d1320;
-  --popover-foreground: #f8fafc;
+  /* ── Core surfaces ─────────────────────────────────────────────────
+   * Deep navy-black base — not pure black (too harsh), not grey (too flat).
+   * Cards are one step lighter. Sections alternate between two dark levels.
+   * ─────────────────────────────────────────────────────────────────*/
+  --background:        #070c18;        /* deep navy-black */
+  --foreground:        #e8eeff;        /* blue-tinted white — warmer than #fff */
+  --card:              #0d1526;        /* one step up from bg */
+  --card-foreground:   #e8eeff;
+  --popover:           #0d1526;
+  --popover-foreground:#e8eeff;
 
-  --primary: #f8fafc;
-  --primary-foreground: #0f172a;
-  --secondary: #111827;
-  --secondary-foreground: #e5e7eb;
-  --muted: #172033;
-  --muted-foreground: #9aa7b8;
-  --accent: #60a5fa;
-  --accent-foreground: #06101f;
-  --accent-secondary: #2dd4bf;
-  --accent-tertiary: #d6a85c;
-  --success: #2dd4bf;
-  --destructive: #f87171;
-  --destructive-foreground: #160b0b;
+  /* ── Brand / interactive ───────────────────────────────────────────
+   * Accent is brighter in dark mode — needs to pop against dark bg.
+   * Gold tertiary is richer — premium financial feel.
+   * ─────────────────────────────────────────────────────────────────*/
+  --primary:            #e8eeff;
+  --primary-foreground: #070c18;
+  --accent:             #5b9cf6;       /* electric blue — vivid on dark */
+  --accent-foreground:  #070c18;
+  --accent-secondary:   #2dd4bf;       /* bright teal */
+  --accent-tertiary:    #f0b429;       /* vivid gold */
+  --success:            #2dd4bf;
+  --destructive:        #f87171;
+  --destructive-foreground: #1a0505;
 
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: rgba(96, 165, 250, 0.45);
+  /* ── Neutral scale ─────────────────────────────────────────────────
+   * secondary = card hover / section bg (slightly lighter than card)
+   * muted     = subtle fills
+   * muted-foreground = readable body text on dark — must pass AA
+   * ─────────────────────────────────────────────────────────────────*/
+  --secondary:            #111d30;     /* section alternating bg */
+  --secondary-foreground: #c8d4f0;
+  --muted:                #182540;     /* hover / subtle fill */
+  --muted-foreground:     #7e93b8;     /* AA contrast on dark bg */
 
-  --surface-1: #0d1320;
-  --surface-2: #101827;
-  --surface-3: #172033;
-  --surface-glass: rgba(13, 19, 32, 0.78);
-  --shadow-soft: 0 18px 54px -28px rgba(0, 0, 0, 0.78);
-  --shadow-lift: 0 30px 80px -36px rgba(0, 0, 0, 0.86);
-  --grid-color: rgba(255, 255, 255, 0.035);
-  --glow-blue: rgba(96, 165, 250, 0.14);
-  --glow-teal: rgba(45, 212, 191, 0.12);
+  /* ── Borders & inputs ──────────────────────────────────────────────
+   * Slightly blue-tinted white borders — feel intentional not grey.
+   * ─────────────────────────────────────────────────────────────────*/
+  --border: rgba(180, 200, 255, 0.11);
+  --input:  rgba(180, 200, 255, 0.14);
+  --ring:   rgba(91, 156, 246, 0.55);
 
-  --bg-app: var(--background);
-  --text-app: var(--foreground);
-  --text-muted: var(--muted-foreground);
+  /* ── Elevation / surfaces ──────────────────────────────────────────
+   * Three levels of dark surface — each 6-8% lighter than the last.
+   * This creates real depth: bg → card → hover state.
+   * ─────────────────────────────────────────────────────────────────*/
+  --surface-1:     #0d1526;
+  --surface-2:     #111d30;
+  --surface-3:     #182540;
+  --surface-glass: rgba(13, 21, 38, 0.85);
+
+  /* ── Shadows ───────────────────────────────────────────────────────
+   * Deep shadows — dark mode needs more shadow depth to show elevation.
+   * ─────────────────────────────────────────────────────────────────*/
+  --shadow-soft: 0 4px 24px -4px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 16px 48px -8px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 40px -8px rgba(91, 156, 246, 0.28);
+
+  /* ── Ambient glows ─────────────────────────────────────────────────
+   * More visible in dark mode — creates the premium depth effect.
+   * ─────────────────────────────────────────────────────────────────*/
+  --grid-color:  rgba(180, 200, 255, 0.04);
+  --glow-blue:   rgba(91, 156, 246, 0.18);
+  --glow-teal:   rgba(45, 212, 191, 0.14);
+
+  /* ── Aliases ───────────────────────────────────────────────────────*/
+  --bg-app:        var(--background);
+  --text-app:      var(--foreground);
+  --text-muted:    var(--muted-foreground);
   --brand-primary: var(--background);
   --brand-secondary: var(--secondary);
-  --accent-color: var(--accent);
-  --border-color: var(--border);
-  --card-bg: var(--surface-glass);
-  --footer-glow: #60a5fa;
+  --accent-color:  var(--accent);
+  --border-color:  var(--border);
+  --card-bg:       var(--surface-glass);
+  --footer-glow:   #5b9cf6;
 }
 
 @theme {
@@ -159,8 +225,8 @@
     min-height: 100vh;
     overflow-x: hidden;
     background-image:
-      radial-gradient(circle at 8% 0%, var(--glow-teal), transparent 32rem),
-      radial-gradient(circle at 100% 12%, var(--glow-blue), transparent 34rem);
+      radial-gradient(ellipse 80% 50% at 5% -10%, var(--glow-teal), transparent),
+      radial-gradient(ellipse 60% 40% at 95% 5%, var(--glow-blue), transparent);
     background-attachment: fixed;
   }
 
@@ -253,7 +319,8 @@
     background: var(--surface-glass);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(22px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border-radius: 1rem;
   }
 
@@ -264,7 +331,7 @@
 
   .cyber-glow-hover:hover,
   .premium-hover-lift:hover {
-    border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
     box-shadow: var(--shadow-lift);
     transform: translateY(-2px);
   }
