@@ -1,14 +1,18 @@
+"use client";
+
 import React, { useState } from 'react';
 import { PageHeader } from '@/src/components/PageHeader';
 import { motion, AnimatePresence } from 'motion/react';
-import { Cpu, Layers, Database, Globe, Shield, Coins, Users, CheckCircle, ArrowRight, Settings, Code, BarChart, Sliders } from 'lucide-react';
+import { Cpu, Layers, Database, Globe, Shield, Coins, Users, CheckCircle, Code, Sliders } from 'lucide-react';
 
+
+import { ComponentType } from 'react';
 
 interface TechItem {
   id: string;
   title: string;
   category: string;
-  icon: any;
+  icon: ComponentType<{ className?: string; strokeWidth?: number; size?: number }>;
   logo: string;
   overview: string;
   allianceValue: string;
@@ -186,7 +190,7 @@ export default function Technology() {
       title: "Automated Reconciliation",
       category: "Enterprise Core",
       icon: Coins,
-      logo: "/images/reconciliation.png",
+      logo: "/images/reconciliation-removebg-preview-e1734610324424.png",
       overview: "Automated Reconciliation platforms streamline financial audit workflows, matching millions of transactions across legacy ledgers, payment gateways, and banking networks with absolute mathematical precision.",
       allianceValue: "Eliminate manual spreadsheet dependencies. We coordinate with advanced reconciliation partners to deploy secure, automated matching pipelines that safeguard your bottom line.",
       offerings: [
@@ -290,7 +294,7 @@ export default function Technology() {
       title: "Software Testing & QA",
       category: "Workflow Automation",
       icon: CheckCircle,
-      logo: "/images/testing.png",
+      logo: "/images/Software-Testing.png",
       overview: "Comprehensive software testing and quality assurance programs ensuring enterprise applications compile perfectly, scale securely, and operate flawlessly under high-stress conditions.",
       allianceValue: "Unleash robust code systems with zero runtime errors. Our QA alliance networks deliver certified automation engineers to harden your software deployments.",
       offerings: [

@@ -70,7 +70,12 @@ export function Header() {
             <img
               src="/logo.png"
               alt="Trans-Venture Logo"
-              className="h-9 w-auto object-contain"
+              className="h-14 w-auto object-contain block dark:hidden"
+            />
+            <img
+              src="/logo-dark.png"
+              alt="Trans-Venture Logo"
+              className="h-14 w-auto object-contain hidden dark:block"
             />
           </Link>
 

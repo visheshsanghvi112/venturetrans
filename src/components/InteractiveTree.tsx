@@ -21,8 +21,27 @@ export default function InteractiveTree() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  // Intersection Observer to only animate when visible
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (!isVisible) return; // Don't run animation if not visible
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -341,7 +360,7 @@ export default function InteractiveTree() {
         canvas.removeEventListener('mouseleave', handleMouseLeave);
       }
     };
-  }, []);
+  }, [isVisible]); // Add isVisible dependency
 
   return (
     <div ref={containerRef} className="w-full h-[500px] relative overflow-hidden flex items-center justify-center select-none bg-secondary/40 border border-border rounded-3xl backdrop-blur-3xl shadow-inner">

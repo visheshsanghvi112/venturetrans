@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { ArrowRight, Users2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 
 const team = [

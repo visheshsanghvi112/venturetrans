@@ -3,7 +3,7 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, User } from 'lucide-react';
-import { Handshake, Buildings, PaintBrush, ChartLineUp } from '@phosphor-icons/react';
+import { Handshake, Buildings, PaintBrush } from '@phosphor-icons/react';
 import { PageHeader } from '../components/PageHeader';
 
 const posts = [
@@ -67,9 +67,9 @@ export default function BlogPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-accent mb-2">Need deeper analysis?</p>
               <h2 className="text-2xl font-bold text-foreground">We can build a content system around your market position.</h2>
             </div>
-            <a href="/contact-us" className="btn-brand">
+            <Link href="/contact-us" className="btn-brand">
               Talk to us <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

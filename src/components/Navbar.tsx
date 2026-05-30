@@ -182,6 +182,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  prefetch={true}
                   className={`text-[13px] font-semibold tracking-wide transition-colors duration-200 relative group py-6 ${
                     pathname === item.href ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                   }`}
@@ -196,13 +197,26 @@ export default function Navbar() {
           {/* Right actions */}
           <div className="flex items-center gap-2 md:gap-3">
             {/* Theme toggle */}
-            <button
+            <motion.button
               onClick={toggle}
               aria-label="Toggle theme"
-              className="p-2.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer flex items-center justify-center"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="w-9 h-9 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer flex items-center justify-center overflow-hidden relative"
             >
-              {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={theme}
+                  initial={{ y: -15, rotate: 90, opacity: 0 }}
+                  animate={{ y: 0, rotate: 0, opacity: 1 }}
+                  exit={{ y: 15, rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: "easeInOut" }}
+                  className="flex items-center justify-center"
+                >
+                  {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+                </motion.div>
+              </AnimatePresence>
+            </motion.button>
 
             {/* CTA — hidden on very small screens */}
             <Link
@@ -242,10 +256,26 @@ export default function Navbar() {
                 <img src="/logo-dark.png" alt="Trans-Venture" className="h-14 w-auto object-contain hidden dark:block" />
               </Link>
               <div className="flex items-center gap-2">
-                <button onClick={toggle} aria-label="Toggle theme"
-                  className="p-2.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer">
-                  {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
-                </button>
+                <motion.button
+                  onClick={toggle}
+                  aria-label="Toggle theme"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-9 h-9 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer flex items-center justify-center overflow-hidden relative"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={theme}
+                      initial={{ y: -15, rotate: 90, opacity: 0 }}
+                      animate={{ y: 0, rotate: 0, opacity: 1 }}
+                      exit={{ y: 15, rotate: -90, opacity: 0 }}
+                      transition={{ duration: 0.2, ease: "easeInOut" }}
+                      className="flex items-center justify-center"
+                    >
+                      {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.button>
                 <button onClick={() => setMobileOpen(false)} aria-label="Close menu"
                   className="p-2 rounded-lg text-foreground hover:bg-secondary transition-colors cursor-pointer">
                   <X size={22} />

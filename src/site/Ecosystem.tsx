@@ -1,7 +1,9 @@
+"use client";
+
 import React, { useState } from 'react';
 import { PageHeader } from '@/src/components/PageHeader';
 import { motion, AnimatePresence } from 'motion/react';
-import { Shield, Sparkles, Cpu, Layers, Database, Compass, CheckCircle, TrendingUp, Landmark, Factory, GitBranch } from 'lucide-react';
+// No lucide icons needed at module level for this component
 
 
 export default function Ecosystem() {

@@ -285,17 +285,16 @@ const solutionQuickLinks = [
 export function TechNavbar() {
   const [open, setOpen] = React.useState(false);
   const [mobileSection, setMobileSection] = React.useState<string | null>("mandates");
-  const [theme, setTheme] = React.useState<"light" | "dark">("light");
-  const scrolled = useScroll(12);
-
-  React.useEffect(() => {
+  const [theme, setTheme] = React.useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
     const saved = localStorage.getItem("theme");
     const isDark =
       saved === "dark" ||
       (saved !== "light" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches);
-    setTheme(isDark ? "dark" : "light");
-  }, []);
+    return isDark ? "dark" : "light";
+  });
+  const scrolled = useScroll(12);
 
   React.useEffect(() => {
     const root = document.documentElement;
@@ -331,13 +330,13 @@ export function TechNavbar() {
           <img
             src="/logo.png"
             alt="Trans-Venture"
-            className="h-11 w-auto object-contain sm:h-12 md:h-14 block dark:hidden"
+            className="h-14 w-auto object-contain block dark:hidden"
           />
           {/* Dark mode logo */}
           <img
             src="/logo-dark.png"
             alt="Trans-Venture"
-            className="h-11 w-auto object-contain sm:h-12 md:h-14 hidden dark:block"
+            className="h-14 w-auto object-contain hidden dark:block"
           />
         </Link>
 

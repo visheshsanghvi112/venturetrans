@@ -64,24 +64,24 @@ function Bubble({ msg }: { msg: Message }) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`flex gap-2 ${isUser ? 'flex-row-reverse' : 'flex-row'} items-end`}
+      className={`flex gap-2.5 ${isUser ? 'flex-row-reverse' : 'flex-row'} items-end`}
     >
       {/* Avatar */}
-      <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mb-0.5 ring-1 ${
+      <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mb-0.5 ring-2 ${
         isUser
-          ? 'bg-primary text-primary-foreground ring-primary/20'
-          : 'bg-accent text-accent-foreground ring-accent/20'
+          ? 'bg-primary text-primary-foreground ring-primary/10'
+          : 'bg-gradient-to-br from-accent to-accent-secondary text-white ring-accent/10'
       }`}>
-        {isUser ? <User size={10} /> : <Bot size={10} />}
+        {isUser ? <User size={9} /> : <Bot size={9} />}
       </div>
 
-      <div className={`flex flex-col gap-1 max-w-[78%] ${isUser ? 'items-end' : 'items-start'}`}>
-        <div className={`rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
+      <div className={`flex flex-col gap-1 max-w-[80%] ${isUser ? 'items-end' : 'items-start'}`}>
+        <div className={`px-4 py-2.5 text-[13px] leading-relaxed shadow-sm ${
           isUser
-            ? 'bg-primary text-primary-foreground rounded-br-[4px]'
+            ? 'bg-accent text-accent-foreground rounded-2xl rounded-br-sm'
             : msg.error
-            ? 'bg-destructive/8 text-destructive border border-destructive/15 rounded-bl-[4px]'
-            : 'bg-secondary text-foreground border border-border/60 rounded-bl-[4px]'
+            ? 'bg-destructive/10 text-destructive border border-destructive/20 rounded-2xl rounded-bl-sm'
+            : 'bg-card border border-border/85 text-foreground rounded-2xl rounded-bl-sm backdrop-blur-md'
         }`}>
           {isUser ? (
             <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -100,7 +100,7 @@ function Bubble({ msg }: { msg: Message }) {
             </div>
           )}
         </div>
-        <span className="text-[10px] text-muted-foreground/40 px-1 font-mono">{fmt(msg.timestamp)}</span>
+        <span className="text-[9px] text-muted-foreground/35 px-1 font-mono tracking-wider">{fmt(msg.timestamp)}</span>
       </div>
     </motion.div>
   );

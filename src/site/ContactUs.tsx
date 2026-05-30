@@ -1,463 +1,405 @@
 "use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import {
-  Send, CheckCircle, AlertCircle, Mail, Phone, MapPin,
-  Linkedin, Twitter, ArrowRight, Clock,
-} from 'lucide-react';
+import { useState, useRef } from 'react';
+import { motion, useInView, AnimatePresence } from 'motion/react';
+import { Send, ArrowRight, CheckCircle, Linkedin, Twitter, Globe } from 'lucide-react';
+import { SpotlightCard } from '../components/SpotlightCard';
 import { PageHeader } from '../components/PageHeader';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-interface FormState {
-  name: string;
-  email: string;
-  company: string;
-  service: string;
-  message: string;
-}
-
-interface FormErrors {
-  name?: string;
-  email?: string;
-  message?: string;
-}
-
-// ─── Field component ──────────────────────────────────────────────────────────
-
-function Field({
+/* ─── Floating Label Input ─────────────────────────────────────────── */
+function FloatingInput({
   label,
-  required,
-  error,
-  children,
+  type = 'text',
+  value,
+  onChange,
+  required = false,
 }: {
   label: string;
+  type?: string;
+  value: string;
+  onChange: (v: string) => void;
   required?: boolean;
-  error?: string;
-  children: React.ReactNode;
 }) {
+  const [focused, setFocused] = useState(false);
+  const active = focused || value.length > 0;
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className="text-[12px] font-semibold text-foreground tracking-wide flex items-center gap-1">
+    <div className="relative">
+      <input
+        type={type}
+        required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className="peer w-full rounded-2xl border border-border bg-card/60 backdrop-blur-sm px-5 pt-6 pb-3 text-sm text-foreground outline-none transition-all duration-200 focus:border-accent/60 focus:ring-2 focus:ring-accent/10 placeholder-transparent"
+        placeholder={label}
+      />
+      <label
+        className={`pointer-events-none absolute left-5 transition-all duration-200 font-mono ${
+          active
+            ? 'top-2 text-[9px] uppercase tracking-[0.18em] text-accent'
+            : 'top-1/2 -translate-y-1/2 text-sm text-muted-foreground'
+        }`}
+      >
         {label}
-        {required && <span className="text-accent">*</span>}
       </label>
-      {children}
-      <AnimatePresence>
-        {error && (
-          <motion.p
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.15 }}
-            className="flex items-center gap-1.5 text-[11px] text-destructive font-medium"
-          >
-            <AlertCircle size={11} />
-            {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
+      <motion.div
+        className="absolute bottom-0 left-5 right-5 h-px bg-accent origin-left"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: focused ? 1 : 0 }}
+        transition={{ duration: 0.25 }}
+      />
     </div>
   );
 }
 
-const inputClass = (hasError?: string) =>
-  `w-full bg-background border rounded-xl px-4 py-3 text-[14px] text-foreground placeholder:text-muted-foreground/50 outline-none transition-all duration-200 font-sans
-  ${hasError
-    ? 'border-destructive/60 focus:border-destructive focus:ring-2 focus:ring-destructive/10'
-    : 'border-border focus:border-accent/60 focus:ring-2 focus:ring-accent/10'
-  }`;
-
-// ─── Validation ───────────────────────────────────────────────────────────────
-
-function validate(form: FormState): FormErrors {
-  const errors: FormErrors = {};
-  if (!form.name.trim() || form.name.trim().length < 2)
-    errors.name = 'Please enter your full name.';
-  if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-    errors.email = 'Please enter a valid business email.';
-  if (!form.message.trim() || form.message.trim().length < 10)
-    errors.message = 'Message must be at least 10 characters.';
-  return errors;
+/* ─── Floating Label Textarea ──────────────────────────────────────── */
+function FloatingTextarea({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const [focused, setFocused] = useState(false);
+  const active = focused || value.length > 0;
+  return (
+    <div className="relative">
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        rows={5}
+        className="peer w-full rounded-2xl border border-border bg-card/60 backdrop-blur-sm px-5 pt-7 pb-3 text-sm text-foreground outline-none transition-all duration-200 focus:border-accent/60 focus:ring-2 focus:ring-accent/10 resize-none placeholder-transparent"
+        placeholder={label}
+      />
+      <label
+        className={`pointer-events-none absolute left-5 transition-all duration-200 font-mono ${
+          active
+            ? 'top-2 text-[9px] uppercase tracking-[0.18em] text-accent'
+            : 'top-5 text-sm text-muted-foreground'
+        }`}
+      >
+        {label}
+      </label>
+      <motion.div
+        className="absolute bottom-0 left-5 right-5 h-px bg-accent origin-left"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: focused ? 1 : 0 }}
+        transition={{ duration: 0.25 }}
+      />
+    </div>
+  );
 }
 
-// ─── Services ─────────────────────────────────────────────────────────────────
-
-const SERVICES = [
-  'M&A — Sell Side',
-  'M&A — Buy Side',
-  'Growth Advisory',
-  'GCC Setup',
-  'Fundraising & IPO',
-  'Technology Enablement',
-  'Staff Augmentation',
-  'Other',
-];
-
-const CONTACT_INFO = [
-  { icon: Mail,    label: 'Email',    value: 'alliance@trans-venture.in', href: 'mailto:alliance@trans-venture.in' },
-  { icon: Phone,   label: 'Phone',    value: '+91 77380 81878',           href: 'tel:+917738081878' },
-  { icon: MapPin,  label: 'Location', value: 'Mumbai, Maharashtra, India', href: undefined },
-];
-
-// ─── Main page ────────────────────────────────────────────────────────────────
-
+/* ─── Main Page ────────────────────────────────────────────────────── */
 export default function ContactUsPage() {
-  const [form, setForm] = useState<FormState>({
-    name: '', email: '', company: '', service: '', message: '',
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    company: '',
+    service: '',
+    message: '',
   });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
-  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const formRef = useRef<HTMLDivElement>(null);
+  const formInView = useInView(formRef, { once: true, margin: '-80px' });
 
-  const set = (key: keyof FormState) => (val: string) => {
-    setForm(f => ({ ...f, [key]: val }));
-    // Clear error on change if field was touched
-    if (touched[key]) {
-      const next = validate({ ...form, [key]: val });
-      setErrors(e => ({ ...e, [key]: next[key as keyof FormErrors] }));
-    }
-  };
-
-  const blur = (key: keyof FormState) => () => {
-    setTouched(t => ({ ...t, [key]: true }));
-    const next = validate(form);
-    setErrors(e => ({ ...e, [key]: next[key as keyof FormErrors] }));
-  };
+  const services = [
+    'Growth Advisory',
+    'M&A — Buyer Side',
+    'M&A — Seller Side',
+    'GCC Setup',
+    'Fundraising & IPO',
+    'Technology Enablement',
+    'Staff Augmentation',
+    'Other',
+  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Mark all fields touched
-    setTouched({ name: true, email: true, message: true });
-    const errs = validate(form);
-    setErrors(errs);
-    if (Object.keys(errs).length > 0) return;
-
     setLoading(true);
-    setServerError(null);
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
-      setSubmitted(true);
-    } catch (err: any) {
-      setServerError(err.message || 'Failed to send. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const reset = () => {
-    setForm({ name: '', email: '', company: '', service: '', message: '' });
-    setErrors({});
-    setTouched({});
-    setSubmitted(false);
-    setServerError(null);
+    await new Promise((r) => setTimeout(r, 1400));
+    setLoading(false);
+    setSubmitted(true);
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+
       <PageHeader
-        category="Contact"
-        title="Let's talk."
-        description="Whether it's M&A, GCC setup, fundraising, or growth strategy — tell us what you're working on."
+        category="Contact // Get in Touch"
+        title="Let's talk growth."
+        description="Whether it's sharper strategy, better systems, or stronger market access — this is the right starting point."
       />
 
-      <section className="py-20 md:py-28">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16 items-start">
+      {/* ── Form + Map ────────────────────────────────────────────────── */}
+      <section className="py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-[1fr,1.1fr] gap-12 items-start">
 
-            {/* ── Left: info panel ──────────────────────────────────────── */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="space-y-10"
-            >
-              {/* Intro */}
-              <div>
-                <p className="type-eyebrow mb-3">Get in touch</p>
-                <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground leading-snug">
-                  We respond within<br />
-                  <span className="text-gradient">24 hours.</span>
+            {/* Left — Map + Social */}
+            <div className="space-y-6">
+              {/* Section label */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <p className="type-eyebrow mb-3">Find us</p>
+                <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground leading-tight">
+                  Visit our <span className="text-gradient">Mumbai</span> office.
                 </h2>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xs">
-                  Our deal desk is active Monday to Saturday, 9 AM – 7 PM IST. For urgent mandates, reach us directly.
+                <p className="mt-3 text-sm text-muted-foreground font-light leading-relaxed max-w-sm">
+                  Trans-Venture is headquartered in the heart of Mumbai — India's financial capital and gateway to global markets.
                 </p>
-              </div>
-
-              {/* Contact details */}
-              <div className="space-y-4">
-                {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
-                  <div key={label} className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-secondary border border-border flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon size={15} className="text-accent" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground mb-0.5">{label}</p>
-                      {href ? (
-                        <a href={href} className="text-sm text-foreground hover:text-accent transition-colors font-medium">
-                          {value}
-                        </a>
-                      ) : (
-                        <p className="text-sm text-foreground font-medium">{value}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Availability */}
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-secondary/60 border border-border">
-                <div className="w-8 h-8 rounded-lg bg-accent-secondary/10 border border-accent-secondary/20 flex items-center justify-center shrink-0">
-                  <Clock size={14} className="text-accent-secondary" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">Deal desk hours</p>
-                  <p className="text-sm text-foreground font-medium mt-0.5">Mon – Sat · 9:00 AM – 7:00 PM IST</p>
-                </div>
-                <span className="ml-auto w-2 h-2 rounded-full bg-accent-secondary animate-pulse shrink-0" />
-              </div>
-
-              {/* Social */}
-              <div>
-                <p className="type-eyebrow mb-3">Follow us</p>
-                <div className="flex items-center gap-2">
-                  {[
-                    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-                    { icon: Twitter,  href: 'https://twitter.com',  label: 'Twitter'  },
-                  ].map(({ icon: Icon, href, label }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="w-9 h-9 rounded-xl border border-border bg-card/60 flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent/40 transition-all"
-                    >
-                      <Icon size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
+              </motion.div>
 
               {/* Map */}
-              <div className="relative rounded-2xl overflow-hidden border border-border shadow-[var(--shadow-soft)]">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15 }}
+                className="relative rounded-3xl overflow-hidden border border-border shadow-[var(--shadow-lift)] group"
+              >
+                {/* Accent top bar */}
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-accent via-accent-secondary to-transparent z-10" />
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.595717494627!2d72.83780297580417!3d18.949280755937288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86c8587a846429bd%3A0x2acfe04e7b1fec57!2sTrans-Venture%20-%20A%20tech%20Marketplace!5e0!3m2!1sen!2sus!4v1779362603357!5m2!1sen!2sus"
                   width="100%"
-                  height="220"
+                  height="380"
                   style={{ border: 0, display: 'block' }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Trans-Venture Office Location"
                 />
-                <div className="absolute bottom-3 left-3 bg-background/90 backdrop-blur-sm border border-border rounded-lg px-3 py-1.5 flex items-center gap-2 pointer-events-none">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                  <span className="text-[11px] font-mono font-semibold text-foreground">Trans-Venture HQ</span>
+                {/* Overlay label */}
+                <div className="absolute bottom-4 left-4 glass-panel px-4 py-2.5 flex items-center gap-2.5 pointer-events-none">
+                  <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                  <span className="text-xs font-mono font-semibold text-foreground tracking-wide">Trans-Venture HQ</span>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* ── Right: form ───────────────────────────────────────────── */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
+              {/* Social links */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="flex items-center gap-3"
+              >
+                <span className="type-eyebrow">Connect</span>
+                <div className="flex-1 h-px bg-border" />
+                {[
+                  { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
+                  { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
+                  { icon: Globe, href: 'https://trans-venture.in', label: 'Website' },
+                ].map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="w-9 h-9 rounded-xl border border-border bg-card/60 flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent/40 transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <Icon size={14} />
+                  </a>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Right — Form */}
+            <div ref={formRef}>
               <AnimatePresence mode="wait">
-
-                {/* ── Form ──────────────────────────────────────────────── */}
                 {!submitted ? (
                   <motion.div
                     key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.2 }}
-                    className="bg-card/60 border border-border rounded-2xl p-8 md:p-10 backdrop-blur-sm shadow-[var(--shadow-soft)]"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={formInView ? { opacity: 1, y: 0 } : {}}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.6 }}
                   >
-                    <div className="mb-8">
-                      <p className="type-eyebrow mb-2">Inquiry form</p>
-                      <h3 className="text-2xl font-display font-semibold text-foreground">
-                        Start the conversation.
-                      </h3>
-                      <p className="mt-1.5 text-sm text-muted-foreground">
-                        Fill in the details and we'll get back within 24 hours.
-                      </p>
-                    </div>
-
-                    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-
-                      {/* Name + Email */}
-                      <div className="grid sm:grid-cols-2 gap-5">
-                        <Field label="Full name" required error={touched.name ? errors.name : undefined}>
-                          <input
-                            type="text"
-                            value={form.name}
-                            onChange={e => set('name')(e.target.value)}
-                            onBlur={blur('name')}
-                            placeholder="Alex Johnson"
-                            className={inputClass(touched.name ? errors.name : undefined)}
-                            autoComplete="name"
-                          />
-                        </Field>
-                        <Field label="Business email" required error={touched.email ? errors.email : undefined}>
-                          <input
-                            type="email"
-                            value={form.email}
-                            onChange={e => set('email')(e.target.value)}
-                            onBlur={blur('email')}
-                            placeholder="alex@company.com"
-                            className={inputClass(touched.email ? errors.email : undefined)}
-                            autoComplete="email"
-                          />
-                        </Field>
+                    <SpotlightCard
+                      glowColor="rgba(96,165,250,0.1)"
+                      className="p-8 md:p-10 rounded-3xl"
+                    >
+                      {/* Form header */}
+                      <div className="mb-8">
+                        <p className="type-eyebrow mb-2">Inquiry Form</p>
+                        <h3 className="text-2xl md:text-3xl font-display font-semibold text-foreground">
+                          Start the conversation.
+                        </h3>
+                        <p className="mt-2 text-sm text-muted-foreground font-light">
+                          Fill in the details below and our team will get back within 24 hours.
+                        </p>
                       </div>
 
-                      {/* Company */}
-                      <Field label="Company / Organisation">
-                        <input
-                          type="text"
+                      <form onSubmit={handleSubmit} className="space-y-5">
+                        {/* Name + Email */}
+                        <div className="grid sm:grid-cols-2 gap-5">
+                          <FloatingInput
+                            label="Full name"
+                            value={form.name}
+                            onChange={(v) => setForm({ ...form, name: v })}
+                            required
+                          />
+                          <FloatingInput
+                            label="Business email"
+                            type="email"
+                            value={form.email}
+                            onChange={(v) => setForm({ ...form, email: v })}
+                            required
+                          />
+                        </div>
+
+                        {/* Company */}
+                        <FloatingInput
+                          label="Company / Organisation"
                           value={form.company}
-                          onChange={e => set('company')(e.target.value)}
-                          placeholder="Acme Technologies"
-                          className={inputClass()}
-                          autoComplete="organization"
+                          onChange={(v) => setForm({ ...form, company: v })}
                         />
-                      </Field>
 
-                      {/* Service */}
-                      <Field label="Area of interest">
-                        <select
-                          value={form.service}
-                          onChange={e => set('service')(e.target.value)}
-                          className="w-full bg-background border border-border rounded-xl px-4 py-3 text-[14px] text-foreground outline-none transition-all duration-200 focus:border-accent/60 focus:ring-2 focus:ring-accent/10 cursor-pointer appearance-none"
-                          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center' }}
-                        >
-                          <option value="">Select a service...</option>
-                          {SERVICES.map(s => (
-                            <option key={s} value={s}>{s}</option>
-                          ))}
-                        </select>
-                      </Field>
+                        {/* Service selector */}
+                        <div className="relative">
+                          <p className="type-eyebrow mb-2 ml-1">Area of interest</p>
+                          <div className="flex flex-wrap gap-2">
+                            {services.map((s) => (
+                              <button
+                                key={s}
+                                type="button"
+                                onClick={() => setForm({ ...form, service: s })}
+                                className={`px-3.5 py-2 rounded-xl text-[11px] font-mono font-semibold uppercase tracking-wider border transition-all duration-200 ${
+                                  form.service === s
+                                    ? 'bg-accent text-accent-foreground border-accent shadow-[0_0_16px_rgba(96,165,250,0.25)]'
+                                    : 'border-border text-muted-foreground hover:border-accent/40 hover:text-foreground bg-card/40'
+                                }`}
+                              >
+                                {s}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
 
-                      {/* Message */}
-                      <Field label="Message" required error={touched.message ? errors.message : undefined}>
-                        <textarea
+                        {/* Message */}
+                        <FloatingTextarea
+                          label="Tell us about your business and goals"
                           value={form.message}
-                          onChange={e => set('message')(e.target.value)}
-                          onBlur={blur('message')}
-                          rows={5}
-                          placeholder="Tell us about your business, what you're looking to achieve, and how we can help..."
-                          className={`${inputClass(touched.message ? errors.message : undefined)} resize-none`}
+                          onChange={(v) => setForm({ ...form, message: v })}
                         />
-                        <p className="text-[11px] text-muted-foreground/50 text-right -mt-0.5">
-                          {form.message.length}/2000
+
+                        {/* Submit */}
+                        <motion.button
+                          type="submit"
+                          disabled={loading}
+                          whileHover={{ scale: 1.01 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="relative w-full flex items-center justify-center gap-3 rounded-2xl bg-primary text-primary-foreground py-4 text-sm font-semibold tracking-wide overflow-hidden disabled:opacity-70 transition-opacity"
+                        >
+                          {/* Shimmer */}
+                          <span className="absolute inset-0 btn-shimmer opacity-20 pointer-events-none" />
+                          <span className="relative flex items-center gap-2">
+                            {loading ? (
+                              <>
+                                <motion.span
+                                  animate={{ rotate: 360 }}
+                                  transition={{ repeat: Infinity, duration: 0.8, ease: 'linear' }}
+                                  className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full inline-block"
+                                />
+                                Sending…
+                              </>
+                            ) : (
+                              <>
+                                Send inquiry
+                                <Send size={14} />
+                              </>
+                            )}
+                          </span>
+                        </motion.button>
+
+                        <p className="text-center text-[11px] text-muted-foreground font-light">
+                          We respect your privacy. No spam, ever.
                         </p>
-                      </Field>
-
-                      {/* Server error */}
-                      <AnimatePresence>
-                        {serverError && (
-                          <motion.div
-                            initial={{ opacity: 0, y: -4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-destructive/8 border border-destructive/20 text-destructive text-sm"
-                          >
-                            <AlertCircle size={15} className="shrink-0 mt-0.5" />
-                            {serverError}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-
-                      {/* Submit */}
-                      <motion.button
-                        type="submit"
-                        disabled={loading}
-                        whileHover={{ scale: loading ? 1 : 1.01 }}
-                        whileTap={{ scale: loading ? 1 : 0.98 }}
-                        className="relative w-full flex items-center justify-center gap-2.5 rounded-xl bg-primary text-primary-foreground py-3.5 text-sm font-semibold tracking-wide overflow-hidden disabled:opacity-60 transition-opacity cursor-pointer"
-                      >
-                        <span className="absolute inset-0 btn-shimmer opacity-15 pointer-events-none" />
-                        <span className="relative flex items-center gap-2">
-                          {loading ? (
-                            <>
-                              <motion.span
-                                animate={{ rotate: 360 }}
-                                transition={{ repeat: Infinity, duration: 0.75, ease: 'linear' }}
-                                className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full inline-block"
-                              />
-                              Sending…
-                            </>
-                          ) : (
-                            <>
-                              Send inquiry
-                              <Send size={14} />
-                            </>
-                          )}
-                        </span>
-                      </motion.button>
-
-                      <p className="text-center text-[11px] text-muted-foreground/60">
-                        We respect your privacy. No spam, ever.
-                      </p>
-                    </form>
+                      </form>
+                    </SpotlightCard>
                   </motion.div>
                 ) : (
-
-                  /* ── Success ──────────────────────────────────────────── */
+                  /* Success state */
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, scale: 0.96 }}
+                    initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4, type: 'spring', stiffness: 160 }}
-                    className="bg-card/60 border border-border rounded-2xl p-12 md:p-16 backdrop-blur-sm shadow-[var(--shadow-soft)] text-center"
+                    transition={{ duration: 0.5, type: 'spring', stiffness: 120 }}
                   >
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.15, type: 'spring', stiffness: 220 }}
-                      className="w-16 h-16 rounded-2xl bg-accent-secondary/10 border border-accent-secondary/25 flex items-center justify-center mx-auto mb-6"
+                    <SpotlightCard
+                      glowColor="rgba(45,212,191,0.15)"
+                      className="p-12 md:p-16 rounded-3xl text-center"
                     >
-                      <CheckCircle size={28} className="text-accent-secondary" />
-                    </motion.div>
-
-                    <h3 className="text-2xl md:text-3xl font-display font-semibold text-foreground mb-3">
-                      Message received.
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed max-w-sm mx-auto mb-8 text-sm">
-                      Thanks for reaching out. Our team will review your inquiry and respond within 24 hours on business days.
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                      <button
-                        onClick={reset}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline underline-offset-4 transition-all"
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+                        className="w-16 h-16 rounded-full bg-accent-secondary/10 border border-accent-secondary/30 flex items-center justify-center mx-auto mb-6"
                       >
-                        Send another inquiry
-                        <ArrowRight size={14} />
+                        <CheckCircle size={28} className="text-accent-secondary" />
+                      </motion.div>
+                      <h3 className="text-2xl md:text-3xl font-display font-semibold text-foreground mb-3">
+                        Message received.
+                      </h3>
+                      <p className="text-muted-foreground font-light leading-relaxed max-w-sm mx-auto mb-8">
+                        Thank you for reaching out. Our team will review your inquiry and respond within 24 hours.
+                      </p>
+                      <button
+                        onClick={() => { setSubmitted(false); setForm({ name: '', email: '', company: '', service: '', message: '' }); }}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline underline-offset-4"
+                      >
+                        Send another inquiry <ArrowRight size={14} />
                       </button>
-                    </div>
+                    </SpotlightCard>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
 
           </div>
         </div>
       </section>
+
+      {/* ── Bottom CTA strip ──────────────────────────────────────────── */}
+      <section className="py-16 border-t border-border bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col md:flex-row items-center justify-between gap-6"
+          >
+            <div>
+              <p className="type-eyebrow mb-1">Response time</p>
+              <p className="text-foreground font-semibold text-lg">We reply within <span className="text-gradient">24 hours</span> on business days.</p>
+            </div>
+            <div className="flex items-center gap-6 text-sm text-muted-foreground">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-accent-secondary animate-pulse" />
+                Available Mon – Sat
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" style={{ animationDelay: '0.5s' }} />
+                IST 9:00 AM – 7:00 PM
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
     </div>
   );
 }

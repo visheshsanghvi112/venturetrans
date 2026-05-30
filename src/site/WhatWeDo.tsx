@@ -3,9 +3,10 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { Handshake, ChartLineUp, Buildings, CurrencyDollar, Crosshair } from '@phosphor-icons/react';
+import { Handshake, ChartLineUp, Buildings, CurrencyDollar } from '@phosphor-icons/react';
 import { IconRadar } from '@tabler/icons-react';
 import { PageHeader } from '../components/PageHeader';
+import MethodologySection from '../components/MethodologySection';
 
 const offers = [
   { title: 'M&A Advisory',    slug: 'merger-acquisitions-seller', desc: 'Sell-side and buy-side support for technology firms.',       Icon: Handshake },
@@ -40,6 +41,9 @@ export default function WhatWeDoPage() {
           ))}
         </div>
       </section>
+
+      {/* Methodology Section */}
+      <MethodologySection />
     </div>
   );
 }

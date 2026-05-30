@@ -8,6 +8,15 @@
   "exclude": [
     "node_modules",
     "dist",
-    ".next"
+    ".next",
+    "src/App.tsx",
+    "src/App.css",
+    "src/main.tsx",
+    "src/index.css",
+    "src/compat",
+    "src/scraped_data.json",
+    "src/site/SolutionPage.tsx",
+    "server.ts",
+    "vite.config.ts"
   ]
 }

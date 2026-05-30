@@ -1,7 +1,8 @@
+"use client";
+
 import React from 'react';
 import { PageHeader } from '@/src/components/PageHeader';
-import { motion } from 'motion/react';
-import { Shield, Sparkles, Video, BrainCircuit, Code, Users, BarChart3, Clock, CheckCircle2, Globe, Heart } from 'lucide-react';
+import { Video, BrainCircuit, Code, Users, BarChart3, Clock, CheckCircle2, Globe } from 'lucide-react';
 
 
 export default function StaffAugmentation() {

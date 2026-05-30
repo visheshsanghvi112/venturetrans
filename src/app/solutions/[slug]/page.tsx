@@ -78,6 +78,16 @@ const serviceData: Record<string, {
   },
 };
 
+export async function generateStaticParams() {
+  return [
+    { slug: 'merger-acquisitions-buyer' },
+    { slug: 'merger-acquisitions-seller' },
+    { slug: 'growth-advisory' },
+    { slug: 'gcc-setup' },
+    { slug: 'fundraising-ipo' },
+  ];
+}
+
 type PageProps = { params: Promise<{ slug: string }> };
 
 export default async function Page({ params }: PageProps) {

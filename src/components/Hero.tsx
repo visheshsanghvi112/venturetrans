@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import {
   ArrowRight,
   Building2,
@@ -143,14 +144,14 @@ export default function Hero() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href={MAIN_ROUTES.contact}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition hover:scale-[1.02] hover:opacity-95"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition-all hover:scale-[1.01] hover:opacity-95 active:scale-[0.99]"
               >
                 Inquire strategy
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4 animate-pulse" />
               </Link>
               <Link
                 href={MAIN_ROUTES.whatWeDo}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-8 py-4 text-sm font-semibold backdrop-blur-sm transition hover:border-accent/40 hover:bg-secondary"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border/85 bg-background/50 px-8 py-4 text-sm font-semibold backdrop-blur-md transition-all hover:border-accent/40 hover:bg-secondary/80 active:scale-[0.99]"
               >
                 Explore mandates
               </Link>
@@ -161,7 +162,7 @@ export default function Hero() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-full border border-border bg-secondary/50 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition hover:border-accent/30 hover:text-accent"
+                  className="font-mono text-[10px] tracking-wider uppercase rounded-full border border-border bg-secondary/40 px-3 py-1.5 text-muted-foreground transition-all duration-200 hover:border-accent/30 hover:bg-secondary hover:text-accent"
                 >
                   {link.label}
                 </Link>
@@ -253,7 +254,7 @@ export default function Hero() {
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground/60 mb-2">
                   {stat.label}
                 </p>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+                <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-r from-accent to-accent-secondary bg-clip-text text-transparent">
                   {stat.val}
                 </p>
                 <p className="mt-1 text-[11px] text-muted-foreground">
@@ -297,11 +298,15 @@ export default function Hero() {
               className="group relative flex-shrink-0 overflow-hidden rounded-2xl"
               style={{ width: 280, height: 380 }}
             >
-              {/* Image */}
-              <img
+              {/* Optimized Image */}
+              <Image
                 src={card.image}
                 alt={card.title}
+                width={280}
+                height={380}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                quality={75}
               />
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />

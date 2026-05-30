@@ -144,7 +144,7 @@ export const FooterBackgroundGradient = () => {
       className="absolute inset-0 z-0"
       style={{
         background:
-          "radial-gradient(125% 125% at 50% 10%, color-mix(in srgb, var(--foreground) 6%, transparent) 50%, color-mix(in srgb, var(--footer-glow) 20%, transparent) 100%)",
+          "radial-gradient(140% 140% at 50% 15%, color-mix(in srgb, var(--foreground) 4%, transparent) 42%, color-mix(in srgb, var(--footer-glow) 28%, transparent) 78%, color-mix(in srgb, var(--footer-glow) 36%, transparent) 100%)",
       }}
     />
   );

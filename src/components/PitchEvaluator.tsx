@@ -166,41 +166,43 @@ export default function PitchEvaluator() {
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Panel: Pitch Input */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="bg-brand-primary border border-border rounded-2xl p-8 flex-grow flex flex-col justify-between shadow-sm">
+            <div className="bg-card/50 backdrop-blur-xl border border-border/80 rounded-2xl p-8 flex-grow flex flex-col justify-between shadow-sm">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <div className="flex justify-between items-center mb-3">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-foreground">
+                    <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-foreground">
                       Operational Narrative
                     </label>
-                    <span className="text-[10px] text-muted-foreground font-bold">Recommended: 100 - 300 words</span>
+                    <span className="text-[9px] font-mono text-muted-foreground/60 font-bold uppercase tracking-wide">Recommended: 100 - 300 words</span>
                   </div>
                   <textarea
                     value={pitch}
                     onChange={(e) => setPitch(e.target.value)}
                     placeholder="Describe your tech business model, revenue scale, core technology stack (e.g. SAP/Snowflake/AI), global clients, and if you seek M&A advisory or offshore GCC setup support..."
-                    className="w-full bg-secondary/50 border border-border focus:border-accent rounded-xl p-5 text-foreground placeholder:text-muted-foreground focus:outline-none min-h-[240px] transition-all text-sm leading-relaxed"
+                    className="w-full bg-secondary/30 border border-border/85 focus:border-accent/50 rounded-xl p-5 text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-4 focus:ring-accent/5 min-h-[240px] transition-all text-sm leading-relaxed font-sans"
                     disabled={loading}
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={loading || !pitch.trim()}
-                  className="w-full bg-primary hover:opacity-90 text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed font-semibold py-4 rounded-md transition-all flex items-center justify-center gap-2.5 shadow-lg cursor-pointer text-sm tracking-wider uppercase"
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  className="w-full bg-primary hover:opacity-95 text-primary-foreground disabled:opacity-40 disabled:cursor-not-allowed font-semibold py-4 rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg cursor-pointer text-xs tracking-widest uppercase"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="h-5 w-5 animate-spin text-primary-foreground" />
-                      Processing Advisory Diagnostics...
+                      <Loader2 className="h-4 w-4 animate-spin text-primary-foreground" />
+                      Analyzing Telemetry...
                     </>
                   ) : (
                     <>
                       Request Strategic Evaluation
-                      <Send className="h-4 w-4" />
+                      <Send className="h-3.5 w-3.5" />
                     </>
                   )}
-                </button>
+                </motion.button>
               </form>
 
               {/* simulated visual progress logger */}
@@ -210,25 +212,28 @@ export default function PitchEvaluator() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="mt-8 border-t border-border pt-6 space-y-4"
+                    className="mt-8 border-t border-border/60 pt-6 space-y-4"
                   >
                     <div className="flex justify-between items-center">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Advisory Diagnostic Progress</span>
-                      <span className="text-[10px] font-bold text-foreground tracking-widest">{loadingSteps[loadingStep].progress}%</span>
+                      <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-muted-foreground/80">Diagnostic Telemetry</span>
+                      <span className="text-[9px] font-mono font-bold text-accent tracking-widest">{loadingSteps[loadingStep].progress}%</span>
                     </div>
 
                     {/* Progress Bar */}
                     <div className="w-full h-1 bg-secondary rounded-full overflow-hidden">
                       <motion.div 
-                        className="h-full bg-accent"
+                        className="h-full bg-gradient-to-r from-accent to-accent-secondary"
                         initial={{ width: '0%' }}
                         animate={{ width: `${loadingSteps[loadingStep].progress}%` }}
                         transition={{ duration: 0.5 }}
                       />
                     </div>
 
-                    <div className="bg-secondary/50 rounded-xl p-4 border border-border text-xs leading-relaxed text-muted-foreground space-y-2 h-[60px] flex items-center">
-                      <span>{loadingSteps[loadingStep].text}</span>
+                    <div className="bg-secondary/20 rounded-xl p-4 border border-border/50 text-[11px] leading-relaxed text-muted-foreground font-mono space-y-2 h-[60px] flex items-center">
+                      <span className="flex items-center gap-2">
+                        <span className="w-1 h-1 rounded-full bg-accent animate-ping" />
+                        {loadingSteps[loadingStep].text}
+                      </span>
                     </div>
                   </motion.div>
                 )}
@@ -277,34 +282,34 @@ export default function PitchEvaluator() {
                   className="space-y-6 flex-grow flex flex-col"
                 >
                   {/* Radar Chart Spotlight Card */}
-                  <div className="bg-brand-primary border border-border rounded-2xl p-8 shadow-sm">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-foreground mb-6 flex items-center gap-2">
-                      <TrendingUp size={14} className="text-muted-foreground" />
+                  <div className="bg-card/50 backdrop-blur-xl border border-border/80 rounded-2xl p-8 shadow-sm">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-foreground mb-6 flex items-center gap-2">
+                      <TrendingUp size={14} className="text-muted-foreground/60" />
                       Synergy Footprint Matrix
                     </h3>
                     
                     <div className="w-full h-[220px] flex justify-center items-center">
                       <ResponsiveContainer width="100%" height="100%">
                         <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
-                          <PolarGrid stroke="rgba(148,163,184,0.35)" />
+                          <PolarGrid stroke="rgba(148,163,184,0.12)" />
                           <PolarAngleAxis 
                             dataKey="subject" 
-                            stroke="rgba(71,85,105,0.85)" 
+                            stroke="rgba(148,163,184,0.85)" 
                             fontSize={10} 
                             fontWeight="bold"
                           />
                           <PolarRadiusAxis 
                             angle={30} 
                             domain={[0, 10]} 
-                            stroke="rgba(71,85,105,0.25)"
+                            stroke="rgba(148,163,184,0.1)"
                             fontSize={8}
                           />
                           <Radar 
                             name="Synergy Vector" 
                             dataKey="value" 
-                            stroke="#b39164" 
-                            fill="#b39164" 
-                            fillOpacity={0.25} 
+                            stroke="var(--accent)" 
+                            fill="var(--accent)" 
+                            fillOpacity={0.16} 
                           />
                         </RadarChart>
                       </ResponsiveContainer>
@@ -312,11 +317,11 @@ export default function PitchEvaluator() {
                   </div>
 
                   {/* Advisor Detailed Text */}
-                  <div className="bg-brand-primary border border-border rounded-2xl p-8 flex-grow flex flex-col justify-between shadow-sm">
+                  <div className="bg-card/50 backdrop-blur-xl border border-border/80 rounded-2xl p-8 flex-grow flex flex-col justify-between shadow-sm">
                     <div className="flex items-center gap-3 mb-6">
                       <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Boardroom Advisory Summary</h4>
-                        <p className="text-[10px] text-muted-foreground font-bold uppercase mt-0.5">Trans-Venture Boardroom Advisory</p>
+                        <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-foreground">Boardroom Advisory Summary</h4>
+                        <p className="text-[9px] text-accent font-mono font-bold uppercase mt-0.5 tracking-wider">// Trans-Venture Advisory System</p>
                       </div>
                     </div>
                     
